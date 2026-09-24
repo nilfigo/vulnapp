@@ -261,6 +261,13 @@ Phase 3は、ネットワーク・ファイルシステム・プロセスへの�
 - 学習データのリセット
 - Nodeテスト、curlベースのAPIスモークテスト、Dockerfile
 
+### 脆弱性診断ガイド
+
+実装済みの全演習について、ローカルでの検出手順、脆弱版と修正版の比較、
+影響・深刻度の考え方、修正確認、報告例、再利用可能なレポートテンプレートを
+[`docs/vulnerability-detection-guide.md`](./docs/vulnerability-detection-guide.md)
+にまとめている。
+
 ### 起動方法
 
 ```bash
