@@ -7,11 +7,12 @@ set -uo pipefail
 HOST="127.0.0.1"
 PORT="${SMOKE_PORT:-3801}"
 BASE="http://${HOST}:${PORT}"
-COOKIE_JAR="$(mktemp)"
+COOKIE_JAR="$(dirname "$0")/.smoke-cookie"
+SMOKE_LOG="$(dirname "$0")/.smoke.log"
 FAIL=0
 
 cleanup() {
-  rm -f "${COOKIE_JAR}"
+  rm -f "${COOKIE_JAR}" "${SMOKE_LOG}"
   if [[ -n "${SERVER_PID:-}" ]] && kill -0 "${SERVER_PID}" 2>/dev/null; then
     kill "${SERVER_PID}" 2>/dev/null
     wait "${SERVER_PID}" 2>/dev/null
@@ -44,7 +45,7 @@ check_contains() {
 }
 
 echo "== Starting server on ${BASE} =="
-NODE_ENV=production PORT="${PORT}" HOST="${HOST}" node "$(dirname "$0")/server.js" >/tmp/vulnapp-smoke.log 2>&1 &
+NODE_ENV=production PORT="${PORT}" HOST="${HOST}" node "$(dirname "$0")/server.js" >"${SMOKE_LOG}" 2>&1 &
 SERVER_PID=$!
 
 for i in $(seq 1 30); do

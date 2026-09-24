@@ -85,7 +85,7 @@ test('login rejects invalid credentials and accepts valid ones', async () => {
   assert.equal(sessionData.user.username, 'alice');
 });
 
-test('exercises list requires login and returns 4 seeded exercises', async () => {
+test('exercises list requires login and returns seeded Phase 1-3 exercises', async () => {
   const anon = await fetch(`${baseUrl}/api/exercises`);
   assert.equal(anon.status, 401);
 
@@ -94,8 +94,48 @@ test('exercises list requires login and returns 4 seeded exercises', async () =>
   const res = await client.request('GET', '/api/exercises');
   assert.equal(res.status, 200);
   const data = await jsonBody(res);
-  assert.equal(data.exercises.length, 4);
+  assert.equal(data.exercises.length, 12);
   assert.ok(data.exercises.every((e) => e.progress === 'not_started'));
+});
+
+test('Phase 2 routes demonstrate CSRF, virtual traversal, headers, rate limits, and safe errors', async () => {
+  const client = makeClient();
+  const csrfPage = await client.request('GET', '/lab/safe/csrf');
+  assert.equal(csrfPage.status, 200);
+  const csrfHtml = await csrfPage.text();
+  const token = csrfHtml.match(/csrfToken: <code>([^<]+)/)[1];
+  assert.equal((await client.request('POST', '/lab/safe/csrf/action', {})).status, 403);
+  assert.equal((await client.request('POST', '/lab/safe/csrf/action', { csrfToken: token })).status, 200);
+  const vulnFile = await client.request('GET', '/lab/vulnerable/files?name=private%2Fsecret.txt');
+  assert.equal(vulnFile.status, 200);
+  assert.equal((await client.request('GET', '/lab/safe/files?name=..%2Fprivate%2Fsecret.txt')).status, 400);
+  assert.ok((await client.request('GET', '/lab/safe/headers')).headers.get('content-security-policy'));
+  for (let i = 0; i < 5; i += 1) await client.request('GET', '/lab/safe/rate-limit');
+  assert.equal((await client.request('GET', '/lab/safe/rate-limit')).status, 429);
+  const safeError = await client.request('GET', '/lab/safe/errors');
+  assert.equal(safeError.status, 500);
+  assert.doesNotMatch(await safeError.text(), /phase23\.js/);
+});
+
+test('Phase 3 simulators never perform external effects and enforce safe boundaries', async () => {
+  const external = await fetch(`${baseUrl}/lab/safe/ssrf?url=${encodeURIComponent('http://example.com')}`);
+  assert.equal(external.status, 400);
+  const internal = await fetch(`${baseUrl}/lab/vulnerable/ssrf?url=${encodeURIComponent('http://internal.local/health')}`);
+  assert.equal((await internal.json()).network, false);
+  const badUpload = await fetch(`${baseUrl}/lab/safe/upload`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename: 'x.exe', contentType: 'application/x-msdownload', content: 'x' }),
+  });
+  assert.equal(badUpload.status, 400);
+  const upload = await fetch(`${baseUrl}/lab/safe/upload`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename: 'note.txt', contentType: 'text/plain', content: 'hello' }),
+  });
+  assert.equal(upload.status, 201);
+  const command = await fetch(`${baseUrl}/lab/safe/command?command=${encodeURIComponent('echo hello')}`);
+  assert.equal((await command.json()).executed, false);
+  const injection = await fetch(`${baseUrl}/lab/safe/command?command=${encodeURIComponent('echo hello;whoami')}`);
+  assert.equal(injection.status, 400);
 });
 
 test('exercise detail exposes staged hints and hides model answer until reported', async () => {

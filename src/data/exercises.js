@@ -115,6 +115,28 @@ const EXERCISES = [
         'ユーザー入力とSQL構文を分離する。ORMやクエリビルダを使う場合も生文字列連結を避ける。',
     },
   },
+  ...[
+    ['csrf', 'CSRF: 状態変更リクエスト', 'csrf', ['/lab/vulnerable/csrf', '/lab/safe/csrf']],
+    ['path-traversal', 'パストラバーサル: 仮想ファイルストア', 'path-traversal', ['/lab/vulnerable/files?name=...', '/lab/safe/files?name=...']],
+    ['security-headers', 'セキュリティ設定: ヘッダーとCookie', 'security-config', ['/lab/vulnerable/headers', '/lab/safe/headers']],
+    ['rate-limit', 'レート制限不足', 'rate-limit', ['/lab/vulnerable/rate-limit', '/lab/safe/rate-limit']],
+    ['information-exposure', 'エラー・ログ情報の過剰露出', 'information-exposure', ['/lab/vulnerable/errors', '/lab/safe/errors']],
+    ['ssrf-simulator', 'SSRFシミュレータ（ネットワークなし）', 'ssrf', ['/lab/vulnerable/ssrf?url=...', '/lab/safe/ssrf?url=...']],
+    ['file-upload-simulator', '安全でないファイルアップロード（模擬）', 'file-upload', ['/lab/vulnerable/upload', '/lab/safe/upload']],
+    ['command-injection-simulator', 'コマンドインジェクション（模擬）', 'command-injection', ['/lab/vulnerable/command?command=echo%20hello', '/lab/safe/command?command=echo%20hello']],
+  ].map(([slug, title, category, targetUrls]) => ({
+    slug, title, category, difficulty: 'medium',
+    background: 'ローカル限定の安全な模擬課題です。外部ネットワーク、実ファイル、OSプロセスにはアクセスしません。',
+    targetUrls,
+    hints: ['脆弱版と修正版のレスポンスを比較してください。', '入力境界と安全な失敗時の挙動を確認してください。'],
+    expectedFindings: [`対象: ${targetUrls[0]}`, '脆弱版と修正版で入力検証・安全境界が異なる。'],
+    modelAnswer: {
+      cwe: '教材固有の模擬課題',
+      owasp: 'A05:2021 - Security Misconfiguration',
+      summary: `${title}の脆弱版は検証または情報公開の制御が不足しています。`,
+      remediation: '許可リスト、境界検証、最小限のエラー情報、監視可能なレート制限を実装する。',
+    },
+  })),
 ];
 
 module.exports = { EXERCISES };

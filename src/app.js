@@ -17,6 +17,7 @@ const labProfileRoutes = require('./routes/lab/profile');
 const labSearchRoutes = require('./routes/lab/search');
 const labCommentsRoutes = require('./routes/lab/comments');
 const labProductsRoutes = require('./routes/lab/products');
+const phase23Routes = require('./routes/lab/phase23');
 
 function createApp() {
   const app = express();
@@ -61,6 +62,7 @@ function createApp() {
   app.use('/', labSearchRoutes);
   app.use('/', labCommentsRoutes);
   app.use('/', labProductsRoutes);
+  app.use('/', phase23Routes.router);
 
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
