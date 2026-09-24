@@ -1,0 +1,23 @@
+{
+  "name": "vulnapp-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ローカル限定・学習用の脆弱性診断教材アプリ（安全に隔離された脆弱ルートを含む）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -e \"console.log('No build step required: plain HTML/CSS/JS.')\"",
+    "test": "node --test test/*.test.js",
+    "smoke": "bash api-test.sh",
+    "docker:up": "docker compose up --build",
+    "docker:up:d": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>学習ポータル | 脆弱性診断学習アプリ</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="warning-banner">⚠️ 学習用・ローカル限定の教材アプリです。実在サービスへの攻撃には使用しないでください。外部URLへの通信やOSコマンド実行は行いません。</div>
+<header class="topnav">
+  <a href="/">学習ポータル</a>
+  <a href="/lab/safe/search">教材アプリ（検索）</a>
+  <a href="/lab/safe/comments">教材アプリ（コメント）</a>
+  <a href="/lab/safe/products">教材アプリ（商品）</a>
+  <span class="nav-user" id="nav-user"></span>
+</header>
+<main>
+  <section class="card">
+    <h1>脆弱性診断学習ポータル</h1>
+    <p>次の流れで、Webアプリケーションの脆弱性診断を手を動かして学びます。</p>
+    <ol>
+      <li>課題の背景・ヒントを読む</li>
+      <li>教材アプリ（脆弱な業務アプリ）を調査する</li>
+      <li>診断メモと再現手順を保存する</li>
+      <li>レポート（脆弱性種別・対象・再現手順・影響・深刻度・修正案）を提出する</li>
+      <li>模範解答と比較して自己評価する</li>
+      <li>データを初期化して再挑戦する</li>
+    </ol>
+    <p class="notice">安全上の注意: このアプリはローカル環境専用です。実在サービス・第三者環境への攻撃には絶対に使用しないでください。</p>
+  </section>
+
+  <section class="card" id="logged-out-notice" style="display:none;">
+    <p>課題に取り組むには <a href="/login.html">ログイン</a> してください。</p>
+  </section>
+
+  <section class="card" id="exercise-section" style="display:none;">
+    <h2>課題一覧</h2>
+    <ul class="exercise-list" id="exercise-list"></ul>
+  </section>
+
+  <section class="card" id="reset-section" style="display:none;">
+    <h2>データの初期化</h2>
+    <p class="muted">診断メモ・レポート・進捗・コメント欄・商品検索デモのデータを初期状態に戻します（ログインは維持されます）。</p>
+    <button class="button-danger" id="reset-button">データを初期化</button>
+    <p id="reset-message" class="notice" style="display:none;"></p>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/portal.js"></script>
+</body>
+</html>

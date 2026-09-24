@@ -1,0 +1,16 @@
+# 学習用・ローカル限定の教材アプリを Docker Compose で起動・停止するための設定。
+# コンテナIDを調べなくても `docker compose down` (または Ctrl+C) だけで
+# 後片付けができるようにする。
+services:
+  vulnapp:
+    build: .
+    container_name: vulnapp-lab
+    ports:
+      # 127.0.0.1 に限定し、インターネットへは公開しない。
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3000
+    # 演習後に片付け忘れないよう、常時再起動はしない。
+    restart: "no"

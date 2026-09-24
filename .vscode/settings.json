@@ -1,0 +1,13 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "mkdir": true,
+        "/^node -e \"const \\{DatabaseSync\\} = require\\('node:sqlite'\\); const db = new DatabaseSync\\(':memory:'\\); db\\.exec\\('CREATE TABLE t \\(id INTEGER\\)'\\); db\\.prepare\\('INSERT INTO t VALUES \\(1\\)'\\)\\.run\\(\\); console\\.log\\(db\\.prepare\\('SELECT \\* FROM t'\\)\\.all\\(\\)\\);\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node -e \"\nconst \\{DatabaseSync\\} = require\\('node:sqlite'\\);\nconsole\\.log\\(process\\.version\\);\n\"\nnode --experimental-sqlite -e \"console\\.log\\('flag test'\\)\" 2>&1 \\| head -5$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

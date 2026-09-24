@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ログイン | 脆弱性診断学習アプリ</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="warning-banner">⚠️ 学習用・ローカル限定の教材アプリです。実在サービスへの攻撃には使用しないでください。</div>
+<header class="topnav">
+  <a href="/">学習ポータル</a>
+  <span class="nav-user" id="nav-user"></span>
+</header>
+<main>
+  <section class="card">
+    <h1>ログイン</h1>
+    <p class="muted">教材用の固定アカウントでログインしてください。</p>
+    <form id="login-form">
+      <input type="text" name="username" placeholder="ユーザー名" required />
+      <input type="password" name="password" placeholder="パスワード" required />
+      <button type="submit">ログイン</button>
+    </form>
+    <p id="login-error" class="notice notice-error" style="display:none;"></p>
+  </section>
+
+  <section class="card">
+    <h2>利用可能な教材アカウント</h2>
+    <table id="accounts-table">
+      <thead><tr><th>ユーザー名</th><th>パスワード</th><th>ロール</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted">※これらは教材用の固定アカウントです。実際のサービスのパスワード運用には使わないでください。</p>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>
