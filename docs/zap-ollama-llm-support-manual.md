@@ -91,6 +91,14 @@ ollama serve
 
 この方法で起動した場合は、実行中のターミナルで `Ctrl+C` を押すと停止します。
 
+### 画面例: Ollamaのローカルサービス確認
+
+以下は、Ollamaのバージョン、取得済みモデル `qwen2.5:7b`、ローカルAPIの応答、ZAPへ設定するBase URLをターミナルで確認した例です。表示内容はローカル環境の情報だけであり、APIキーやセッション情報は含めていません。
+
+![Ollamaのローカルサービス確認を表示したターミナル](./images/ollama-terminal-running.png)
+
+*図1: OllamaのローカルサービスとZAP向けBase URLの確認例*
+
 ## 5. ZAPへLLM Supportをインストールする
 
 1. ZAP Desktopを起動します。
@@ -98,6 +106,14 @@ ollama serve
 3. Marketplaceで **LLM Support** を検索します。
 4. アドオンをインストールします。
 5. 必要ならZAPを再起動します。
+
+### 画面例: ZAPの起動画面
+
+以下は、macOSで起動したZAP Desktopのウェルカム画面です。初回はここから手動探索または対象を限定した診断を開始できます。対象を追加する前に、Scopeを許可済みのURLだけに設定してください。
+
+![macOSで起動したZAP Desktopのウェルカム画面](./images/zap-running.png)
+
+*図2: 起動済みのZAP Desktop（ZAP 2.17.0）の例*
 
 LLMとのチャットだけを使う場合、MCP Supportアドオンは不要です。LLMからZAPのツールを実行する実験を行う場合だけ、後から **MCP Support** を追加してください。
 
@@ -108,7 +124,7 @@ LLMとのチャットだけを使う場合、MCP Supportアドオンは不要で
 ## 6. ZAPにOllamaプロバイダーを追加する
 
 1. ZAPの **Tools** → **Options** を開きます。
-2. 左側の一覧から **LLM Support** を選択します。
+2. 左側の一覧から **LLM** を選択します。
 3. プロバイダーの追加を選択します。
 4. 次の値を設定します。
 
@@ -121,6 +137,14 @@ LLMとのチャットだけを使う場合、MCP Supportアドオンは不要で
 | Model | `qwen2.5:7b` | `ollama list` に表示される名前 |
 | Timeout | `60` | まずは既定値から開始 |
 | Trusted | 有効化を検討 | 下記の注意を必ず確認 |
+
+![Add Model Provider](./images/zap-llm-dialog.png)
+
+*図3: LLMプロバイダーを追加する「Add Model Provider」ダイアログ*
+
+![オプション＞LLM](./images/zap-options-llm.png)
+
+*図4: ZAPの「オプション > LLM」でOllamaプロバイダーを設定する画面*
 
 ### Trustedの注意
 
