@@ -1,9 +1,10 @@
 # crawl-lab を起動・停止するための設定。
 # 127.0.0.1 に限定し、インターネットへは公開しない。
+# 8080 と 8081 は、Burp Suite・ZAP と Security Crawl Maze が使うので避ける。
 services:
   crawl-lab:
     build: .
     container_name: crawl-lab
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8082:8080"
     restart: "no"
