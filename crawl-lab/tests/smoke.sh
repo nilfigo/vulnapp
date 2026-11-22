@@ -1,10 +1,10 @@
 #!/bin/bash
-# crawl-lab のスモークテスト。起動中のアプリ（既定は http://127.0.0.1:8080）に対して、
+# crawl-lab のスモークテスト。起動中のアプリ（既定は http://127.0.0.1:8082）に対して、
 # 各事例のリクエストが想定どおりに応答するかを curl で確かめる。
 # 使い方：./tests/smoke.sh [ベースURL]
 
 set -u
-BASE="${1:-http://127.0.0.1:8080}"
+BASE="${1:-http://127.0.0.1:8082}"
 JAR="$(mktemp)"
 trap 'rm -f "$JAR"' EXIT
 CURL=(curl -s --noproxy 127.0.0.1 -b "$JAR" -c "$JAR")

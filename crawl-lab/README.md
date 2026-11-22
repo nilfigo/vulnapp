@@ -11,7 +11,7 @@ cd crawl-lab
 docker compose up -d --build
 ```
 
-ブラウザで http://127.0.0.1:8080/ を開きます。
+ブラウザで http://127.0.0.1:8082/ を開きます。
 
 ```bash
 docker compose down
