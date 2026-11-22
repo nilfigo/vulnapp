@@ -1,0 +1,9 @@
+# crawl-lab を起動・停止するための設定。
+# 127.0.0.1 に限定し、インターネットへは公開しない。
+services:
+  crawl-lab:
+    build: .
+    container_name: crawl-lab
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: "no"
