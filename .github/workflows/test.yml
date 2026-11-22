@@ -1,0 +1,59 @@
+# 2つの学習用アプリのテストを、PRとmainへのpushのたびに自動で実行する。
+# アプリはランナーの中の 127.0.0.1 で起動し、外部には公開しない。
+# テストが終わると、ランナーごと環境は消える。
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  node-app:
+    name: Node.jsアプリ
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: 単体テスト
+        run: npm test
+      - name: スモークテスト
+        run: npm run smoke
+
+  crawl-lab:
+    name: crawl-lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: crawl-lab
+    steps:
+      - uses: actions/checkout@v5
+      - name: PHPの構文チェック
+        run: |
+          docker run --rm -v "$PWD":/app -w /app php:8.3-cli sh -c \
+            'for f in router.php src/*.php src/routes/*.php public/*.php; do php -l "$f" || exit 1; done'
+      - name: 起動
+        run: docker compose up -d --build
+      - name: 起動を待つ
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8080/ && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: スモークテスト
+        run: ./tests/smoke.sh
+      - name: 停止
+        if: always()
+        run: |
+          docker compose logs
+          docker compose down
