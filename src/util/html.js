@@ -24,9 +24,9 @@ function layout({ title, bodyClass = '', content }) {
 <div class="warning-banner">⚠️ 学習用・ローカル限定の教材アプリです。実在サービスへの攻撃には使用しないでください。</div>
 <header class="topnav">
   <a href="/">学習ポータル</a>
-  <a href="/lab/safe/search">教材アプリ（検索）</a>
-  <a href="/lab/safe/comments">教材アプリ（コメント）</a>
-  <a href="/lab/safe/products">教材アプリ（商品）</a>
+  <a href="/lab/vulnerable/search">教材アプリ（検索）</a>
+  <a href="/lab/vulnerable/comments">教材アプリ（コメント）</a>
+  <a href="/lab/vulnerable/products">教材アプリ（商品）</a>
   <span class="nav-user" id="nav-user"></span>
 </header>
 <main>

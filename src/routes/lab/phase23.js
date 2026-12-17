@@ -133,6 +133,20 @@ function upload(req, res, safe) {
   uploads.push(record);
   res.status(201).json({ upload: { ...record, content: undefined }, stored: true, safe });
 }
+function uploadPage(safe) {
+  const path = safe ? '/lab/safe/upload' : '/lab/vulnerable/upload';
+  const title = safe ? 'ファイルアップロード（修正版）' : 'ファイルアップロード（脆弱版）';
+  return page(title, `<h1>${title}</h1>
+    <p class="muted">教材用の入力値をメモリ内に記録するだけで、実ファイルは保存しません。</p>
+    <form method="POST" action="${path}">
+      <label>ファイル名 <input name="filename" value="note.txt" required /></label>
+      <label>Content-Type <input name="contentType" value="text/plain" required /></label>
+      <label>内容 <textarea name="content" rows="4" required>教材用の内容です。</textarea></label>
+      <button type="submit">アップロードを試す</button>
+    </form>`);
+}
+router.get('/lab/vulnerable/upload', (req, res) => res.send(uploadPage(false)));
+router.get('/lab/safe/upload', (req, res) => res.send(uploadPage(true)));
 router.post('/lab/vulnerable/upload', (req, res) => upload(req, res, false));
 router.post('/lab/safe/upload', (req, res) => upload(req, res, true));
 
