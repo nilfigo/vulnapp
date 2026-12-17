@@ -28,7 +28,8 @@ async function loadExercises() {
           </div>
           <div>
             <span class="badge badge-${ex.progress}">${STATUS_LABEL[ex.progress] || ex.progress}</span>
-            <a href="/exercise.html?slug=${encodeURIComponent(ex.slug)}">課題を開く</a>
+            <a href="${ex.launchUrl}">脆弱版を開く</a>
+            <a href="/exercise.html?slug=${encodeURIComponent(ex.slug)}">課題詳細</a>
           </div>
         </li>`
       )

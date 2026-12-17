@@ -96,6 +96,19 @@ test('exercises list requires login and returns seeded Phase 1-3 exercises', asy
   const data = await jsonBody(res);
   assert.equal(data.exercises.length, 12);
   assert.ok(data.exercises.every((e) => e.progress === 'not_started'));
+  assert.ok(data.exercises.every((e) => e.launchUrl.startsWith('/lab/vulnerable/')));
+  assert.equal(data.exercises.find((e) => e.slug === 'idor-profile').launchUrl, '/lab/vulnerable/profile/1');
+});
+
+test('course launch URLs open vulnerable routes before the safe comparison routes', async () => {
+  const client = makeClient();
+  await client.request('POST', '/api/login', { username: 'alice', password: 'alice-pass' });
+  const exercises = await jsonBody(await client.request('GET', '/api/exercises'));
+
+  for (const exercise of exercises.exercises) {
+    const response = await client.request('GET', exercise.launchUrl);
+    assert.notEqual(response.status, 404, `${exercise.slug} launch URL should resolve`);
+  }
 });
 
 test('Phase 2 routes demonstrate CSRF, virtual traversal, headers, rate limits, and safe errors', async () => {

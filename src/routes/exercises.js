@@ -6,7 +6,19 @@ const { EXERCISES } = require('../data/exercises');
 const { getDb } = require('../db');
 const { requireLogin } = require('../middleware/auth');
 
-function summarize(ex) {
+function launchUrl(ex, user) {
+  const vulnerableUrl = ex.targetUrls.find((url) => url.startsWith('/lab/vulnerable/'));
+  if (!vulnerableUrl) return null;
+
+  // 課題一覧からは、比較用ではなく脆弱版を最初に開く。
+  // プロフィール課題のプレースホルダーはログイン利用者自身のIDへ解決する。
+  const withDefaultInput = vulnerableUrl
+    .replace('?name=...', '?name=public%2Freadme.txt')
+    .replace('?url=...', '?url=http%3A%2F%2Finternal.local%2Fhealth');
+  return withDefaultInput.replace(':id', String(user.id)).replace('...', '');
+}
+
+function summarize(ex, user) {
   return {
     slug: ex.slug,
     title: ex.title,
@@ -14,6 +26,7 @@ function summarize(ex) {
     difficulty: ex.difficulty,
     background: ex.background,
     targetUrls: ex.targetUrls,
+    launchUrl: user ? launchUrl(ex, user) : null,
   };
 }
 
@@ -26,7 +39,7 @@ function getProgressFor(userId, slug) {
 
 router.get('/api/exercises', requireLogin, (req, res) => {
   const list = EXERCISES.map((ex) => ({
-    ...summarize(ex),
+    ...summarize(ex, req.user),
     progress: getProgressFor(req.user.id, ex.slug),
   }));
   res.json({ exercises: list });
@@ -46,7 +59,7 @@ router.get('/api/exercises/:slug', requireLogin, (req, res) => {
     .get(req.user.id, ex.slug);
 
   res.json({
-    ...summarize(ex),
+    ...summarize(ex, req.user),
     hints,
     hintsTotal: ex.hints.length,
     hintStep: step,
