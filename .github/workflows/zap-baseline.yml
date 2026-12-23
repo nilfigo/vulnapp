@@ -1,0 +1,57 @@
+# 書籍の「脆弱性診断の内製化」の章に載せた、ZAPのベースラインスキャンの設定例を実行する。
+# 対象は、ランナーの中の 127.0.0.1 で起動したOWASP Juice Shop。外部には公開しない。
+# 実行が終わると、ランナーごと環境は消える。
+name: zap-baseline
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.zap/**'
+      - '.github/workflows/zap-baseline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 「検出が残る設定」は、失敗することを見せるための実行。全体の結果には数えない
+    continue-on-error: ${{ matrix.expect_failure }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 検出が残る設定（失敗する）
+            rules: .zap/rules.tsv
+            artifact: zap_scan_rules
+            expect_failure: true
+          - name: すべて判断済みの設定（成功する）
+            rules: .zap/rules-all-decided.tsv
+            artifact: zap_scan_all_decided
+            expect_failure: false
+    steps:
+      - uses: actions/checkout@v5
+      - name: OWASP Juice Shopを起動
+        run: docker run -d --name juice-shop -p 127.0.0.1:3000:3000 bkimminich/juice-shop:v20.2.0
+      - name: 起動を待つ
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:3000/ && exit 0
+            sleep 2
+          done
+          exit 1
+      - name: ZAP baseline scan
+        # v0.15.0。タグではなく、コミットのハッシュ値で固定する
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25
+        with:
+          target: 'http://127.0.0.1:3000'
+          rules_file_name: ${{ matrix.rules }}
+          fail_action: true
+          allow_issue_writing: false
+          artifact_name: ${{ matrix.artifact }}
+      - name: 停止
+        if: always()
+        run: docker rm -f juice-shop
