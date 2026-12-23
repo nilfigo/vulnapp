@@ -1,0 +1,10 @@
+# .zap/rules-all-decided.tsv（タブ区切り：ルールID、判定、メモ）
+# 検出された8つのルールすべてに判定を書いた例。学習用の設定で、実際の運用では1件ずつ理由を書く
+10038	IGNORE	(学習用：CSPヘッダーがない)
+10049	IGNORE	(学習用：Non-Storable Content)
+10063	IGNORE	(学習用：Deprecated Feature Policy Header Set)
+10096	IGNORE	(学習用：Timestamp Disclosure)
+10098	IGNORE	(学習用：Cross-Domain Misconfiguration)
+10109	INFO	(学習用：Modern Web Application)
+10110	IGNORE	(学習用：Dangerous JS Functions)
+90004	IGNORE	(学習用：Cross-Origin-Embedder-Policy Header Missing or Invalid)
