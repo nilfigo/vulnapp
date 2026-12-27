@@ -8,7 +8,7 @@
 
 この付録では、本書の演習で使う学習環境の作り方を示します。やられアプリの起動（「やられアプリの起動」）とプロキシツールの導入（「プロキシツールの導入」）は、具体的な手順を画面とあわせて載せました。
 
-書籍の「対象収集」の章で自動クローリングを試す手順（「自動クローリングの試行」）と、書籍の「対象精査」の章で使うクローリング検証用アプリの起動手順（「クローリング検証用アプリの起動」）も、後半にまとめています。書籍の「対象収集」の章で履歴を管理表の形に書き出すスクリプトは、最後の「履歴を管理表の形に書き出すスクリプト」に載せました。管理表をスプレッドシートで作る手順（「管理表の作り方」）と、書籍の「診断準備」の章で紹介しているヒアリングフォームの設問（「ヒアリングフォームの設問」）も載せています。動作確認（「動作確認」）とつまずいたときの調べ方（「つまずいたときの調べ方」）は、流れと注意点にとどめました。
+書籍の「対象収集」の章で自動クローリングを試す手順（「自動クローリングの試行」）と、書籍の「対象精査」の章で使うクローリング検証用アプリの起動手順（「クローリング検証用アプリの起動」）も、後半にまとめています。書籍の「対象収集」の章で履歴を管理表の形に書き出すスクリプトは、最後の「履歴を管理表の形に書き出すスクリプト」に載せました。管理表をスプレッドシートで作る手順（「管理表の作り方」）と、書籍の「診断準備」の章で紹介しているヒアリングフォームの設問（「ヒアリングフォームの設問」）も載せています。WSTGの検査項目に本書の型を当てはめた一覧（「WSTG v4.2の項目と本書の型」）は、末尾にあります。動作確認（「動作確認」）とつまずいたときの調べ方（「つまずいたときの調べ方」）は、流れと注意点にとどめました。
 
 ## 全体の流れ
 
@@ -919,3 +919,168 @@ Googleフォームの回答は、スプレッドシートに1件1行で記録さ
 Table: 回答をまとめるシートの列
 
 回答の列は、回答シートの値を関数で参照すると手早く作れます。たとえば、回答シートの名前が `フォームの回答 1` なら、`=INDEX('フォームの回答 1'!A:ZZ, 2, 3)` で、2行目の回答の3列目（2問目への回答）を取り出せます。回答シートは1列目に回答の日時が入り、2列目から設問の順に並びます。回答シートの名前は、Googleアカウントの言語設定によって `フォームの回答 1` や `Form Responses 1` のように変わります。
+
+## WSTG v4.2の項目と本書の型
+OWASP Web Security Testing Guide（WSTG）v4.2の検査項目を、分類ごとにすべて並べます。「本書の型」の列は、書籍の「型で読むWSTGの分類」（「脆弱性の型」の章）の見方で当てはめたものです。「型の外」には、その項目を確かめるのに借りる知識の種類を、カッコで添えています。
+
+IDに＊を付けた52項目は、書籍の「診断準備」の章と「脆弱性の型」の章で挙げた項目と、その周辺の項目です。書籍の診断項目表には、この52項目を並べています。
+
+原典は[WSTG v4.2の目次](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/)から、分類、項目の順にたどれます。項目名は原典の英語のまま載せています。WSTG-INPV-13は、原典で2つの項目に同じ番号が付いているので、2行に分けています。IDと項目名の出典は、OWASPのWSTG（[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）です。「本書の型」の列は、本書で加えました。
+
+### INFO：情報収集
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-INFO-01＊ | Conduct Search Engine Discovery Reconnaissance for Information Leakage | 型の外（対象を知る作業） |
+| WSTG-INFO-02＊ | Fingerprint Web Server | 型の外（対象を知る作業） |
+| WSTG-INFO-03 | Review Webserver Metafiles for Information Leakage | 型の外（対象を知る作業） |
+| WSTG-INFO-04 | Enumerate Applications on Webserver | 型の外（対象を知る作業） |
+| WSTG-INFO-05 | Review Webpage Content for Information Leakage | 型の外（対象を知る作業） |
+| WSTG-INFO-06＊ | Identify Application Entry Points | 型の外（対象を知る作業） |
+| WSTG-INFO-07＊ | Map Execution Paths Through Application | 型の外（対象を知る作業） |
+| WSTG-INFO-08 | Fingerprint Web Application Framework | 型の外（対象を知る作業） |
+| WSTG-INFO-09 | Fingerprint Web Application | 型の外（対象を知る作業） |
+| WSTG-INFO-10 | Map Application Architecture | 型の外（対象を知る作業） |
+
+### CONF：設定と配備の管理
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-CONF-01 | Test Network Infrastructure Configuration | 型の外（設定） |
+| WSTG-CONF-02 | Test Application Platform Configuration | 型の外（設定） |
+| WSTG-CONF-03 | Test File Extensions Handling for Sensitive Information | 型の外（設定） |
+| WSTG-CONF-04＊ | Review Old Backup and Unreferenced Files for Sensitive Information | 型の外（設定） |
+| WSTG-CONF-05＊ | Enumerate Infrastructure and Application Admin Interfaces | 型の外（設定） |
+| WSTG-CONF-06＊ | Test HTTP Methods | 型の外（設定） |
+| WSTG-CONF-07＊ | Test HTTP Strict Transport Security | 型の外（設定） |
+| WSTG-CONF-08 | Test RIA Cross Domain Policy | 型の外（設定） |
+| WSTG-CONF-09 | Test File Permission | 型の外（設定） |
+| WSTG-CONF-10 | Test for Subdomain Takeover | 型の外（設定） |
+| WSTG-CONF-11 | Test Cloud Storage | 型の外（設定） |
+
+### IDNT：ID管理
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-IDNT-01＊ | Test Role Definitions | 型の外（認可を診る前の準備） |
+| WSTG-IDNT-02＊ | Test User Registration Process | 入力の過信 |
+| WSTG-IDNT-03 | Test Account Provisioning Process | 入力の過信 |
+| WSTG-IDNT-04＊ | Testing for Account Enumeration and Guessable User Account | 入力の過信 |
+| WSTG-IDNT-05 | Testing for Weak or Unenforced Username Policy | 入力の過信 |
+
+### ATHN：認証
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-ATHN-01 | Testing for Credentials Transported over an Encrypted Channel | 型の外（方式と設定の強さ） |
+| WSTG-ATHN-02 | Testing for Default Credentials | 型の外（仕組みの強さ） |
+| WSTG-ATHN-03＊ | Testing for Weak Lock Out Mechanism | 入力の過信 |
+| WSTG-ATHN-04＊ | Testing for Bypassing Authentication Schema | 入力の過信 |
+| WSTG-ATHN-05 | Testing for Vulnerable Remember Password | 型の外（仕組みの強さ） |
+| WSTG-ATHN-06 | Testing for Browser Cache Weaknesses | 型の外（情報の漏れ） |
+| WSTG-ATHN-07＊ | Testing for Weak Password Policy | 型の外（仕組みの強さ） |
+| WSTG-ATHN-08＊ | Testing for Weak Security Question Answer | 型の外（仕組みの強さ） |
+| WSTG-ATHN-09＊ | Testing for Weak Password Change or Reset Functionalities | 入力の過信 |
+| WSTG-ATHN-10 | Testing for Weaker Authentication in Alternative Channel | 入力の過信 |
+
+### ATHZ：認可
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-ATHZ-01＊ | Testing Directory Traversal File Include | 変換の見落とし |
+| WSTG-ATHZ-02＊ | Testing for Bypassing Authorization Schema | 入力の過信 |
+| WSTG-ATHZ-03＊ | Testing for Privilege Escalation | 入力の過信 |
+| WSTG-ATHZ-04＊ | Testing for Insecure Direct Object References | 入力の過信 |
+
+### SESS：セッション管理
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-SESS-01 | Testing for Session Management Schema | 入力の過信 |
+| WSTG-SESS-02＊ | Testing for Cookies Attributes | 入力の過信 |
+| WSTG-SESS-03＊ | Testing for Session Fixation | 入力の過信 |
+| WSTG-SESS-04 | Testing for Exposed Session Variables | 型の外（情報の漏れ） |
+| WSTG-SESS-05＊ | Testing for Cross Site Request Forgery | 入力の過信 |
+| WSTG-SESS-06＊ | Testing for Logout Functionality | 入力の過信 |
+| WSTG-SESS-07＊ | Testing Session Timeout | 入力の過信 |
+| WSTG-SESS-08 | Testing for Session Puzzling | 入力の過信 |
+| WSTG-SESS-09 | Testing for Session Hijacking | 入力の過信 |
+
+### INPV：入力値の検証
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-INPV-01＊ | Testing for Reflected Cross Site Scripting | 出力先の誤り |
+| WSTG-INPV-02＊ | Testing for Stored Cross Site Scripting | 出力先の誤り |
+| WSTG-INPV-03＊ | Testing for HTTP Verb Tampering | 入力の過信 |
+| WSTG-INPV-04＊ | Testing for HTTP Parameter Pollution | 変換の見落とし |
+| WSTG-INPV-05＊ | Testing for SQL Injection | 出力先の誤り |
+| WSTG-INPV-06＊ | Testing for LDAP Injection | 出力先の誤り |
+| WSTG-INPV-07 | Testing for XML Injection | 出力先の誤り |
+| WSTG-INPV-08 | Testing for SSI Injection | 出力先の誤り |
+| WSTG-INPV-09＊ | Testing for XPath Injection | 出力先の誤り |
+| WSTG-INPV-10 | Testing for IMAP SMTP Injection | 出力先の誤り |
+| WSTG-INPV-11 | Testing for Code Injection | 出力先の誤り |
+| WSTG-INPV-12＊ | Testing for Command Injection | 出力先の誤り |
+| WSTG-INPV-13 | Testing for Buffer Overflow | 型の外（仕組みの強さ） |
+| WSTG-INPV-13 | Testing for Format String Injection | 出力先の誤り |
+| WSTG-INPV-14 | Testing for Incubated Vulnerability | 出力先の誤り |
+| WSTG-INPV-15 | Testing for HTTP Splitting Smuggling | 出力先の誤り |
+| WSTG-INPV-16 | Testing for HTTP Incoming Requests | 型の外（対象を知る作業） |
+| WSTG-INPV-17 | Testing for Host Header Injection | 入力の過信 |
+| WSTG-INPV-18＊ | Testing for Server-side Template Injection | 出力先の誤り |
+| WSTG-INPV-19＊ | Testing for Server-Side Request Forgery | 送信先の過信 |
+
+### ERRH：エラー処理
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-ERRH-01＊ | Testing for Improper Error Handling | 型の外（情報の漏れ） |
+| WSTG-ERRH-02＊ | Testing for Stack Traces | 型の外（情報の漏れ） |
+
+### CRYP：弱い暗号
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-CRYP-01＊ | Testing for Weak Transport Layer Security | 型の外（方式と設定の強さ） |
+| WSTG-CRYP-02＊ | Testing for Padding Oracle | 型の外（方式と設定の強さ） |
+| WSTG-CRYP-03＊ | Testing for Sensitive Information Sent via Unencrypted Channels | 型の外（方式と設定の強さ） |
+| WSTG-CRYP-04＊ | Testing for Weak Encryption | 型の外（方式と設定の強さ） |
+
+### BUSL：業務ロジック
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-BUSL-01＊ | Test Business Logic Data Validation | 入力の過信 |
+| WSTG-BUSL-02＊ | Test Ability to Forge Requests | 入力の過信 |
+| WSTG-BUSL-03 | Test Integrity Checks | 入力の過信 |
+| WSTG-BUSL-04 | Test for Process Timing | 入力の過信 |
+| WSTG-BUSL-05 | Test Number of Times a Function Can Be Used Limits | 入力の過信 |
+| WSTG-BUSL-06＊ | Testing for the Circumvention of Work Flows | 入力の過信 |
+| WSTG-BUSL-07 | Test Defenses Against Application Misuse | 入力の過信 |
+| WSTG-BUSL-08＊ | Test Upload of Unexpected File Types | 入力の過信 |
+| WSTG-BUSL-09 | Test Upload of Malicious Files | 入力の過信、出力先の誤り |
+
+### CLNT：クライアント側
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-CLNT-01＊ | Testing for DOM-Based Cross Site Scripting | 出力先の誤り |
+| WSTG-CLNT-02 | Testing for JavaScript Execution | 出力先の誤り |
+| WSTG-CLNT-03 | Testing for HTML Injection | 出力先の誤り |
+| WSTG-CLNT-04＊ | Testing for Client-side URL Redirect | 送信先の過信 |
+| WSTG-CLNT-05 | Testing for CSS Injection | 出力先の誤り |
+| WSTG-CLNT-06 | Testing for Client-side Resource Manipulation | 出力先の誤り |
+| WSTG-CLNT-07＊ | Testing Cross Origin Resource Sharing | 入力の過信 |
+| WSTG-CLNT-08 | Testing for Cross Site Flashing | 出力先の誤り |
+| WSTG-CLNT-09＊ | Testing for Clickjacking | 型の外（ブラウザーの防御） |
+| WSTG-CLNT-10 | Testing WebSockets | 入力の過信 |
+| WSTG-CLNT-11＊ | Testing Web Messaging | 入力の過信、送信先の過信 |
+| WSTG-CLNT-12＊ | Testing Browser Storage | 型の外（ブラウザーの防御） |
+| WSTG-CLNT-13 | Testing for Cross Site Script Inclusion | 入力の過信 |
+
+### APIT：API
+
+| ID | 項目名 | 本書の型 |
+|---|---|---|
+| WSTG-APIT-01＊ | Testing GraphQL | 入口の違い（型は同じ） |
