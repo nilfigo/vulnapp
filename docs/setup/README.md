@@ -923,7 +923,7 @@ Table: 回答をまとめるシートの列
 ## 診断項目表のスプレッドシート
 脆弱性診断で確かめる項目の一覧を、Googleスプレッドシートで公開しています。ログインしなくても閲覧できます。
 
-[診断項目表（Webアプリケーション脆弱性診断ガイドライン第1.2版とWSTG v4.2）](https://docs.google.com/spreadsheets/d/167Vf8V2oCY0PGHMfb4envWpRZgudB3ITYzh5bk_Kug0/edit)
+[診断項目表（Webアプリケーション脆弱性診断ガイドライン第1.2版とWSTG v4.2）](https://docs.google.com/spreadsheets/d/1oR8KoLi8MCch0YB2mA7ij55XcYTX2FgGEGMnlC0sbeY/edit)
 
 シートは3つあります。
 
